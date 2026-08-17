@@ -1,0 +1,11 @@
+{
+  "name": "oj-judge-worker",
+  "version": "1.0.0",
+  "description": "Kafka consumer that judges submissions inside isolated Docker sandbox containers",
+  "main": "worker.js",
+  "scripts": { "start": "node worker.js" },
+  "dependencies": {
+    "kafkajs": "^2.2.4",
+    "pg": "^8.12.0"
+  }
+}

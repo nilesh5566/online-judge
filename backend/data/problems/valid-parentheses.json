@@ -1,0 +1,21 @@
+{
+  "id": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "difficulty": "Easy",
+  "tags": ["Stack", "String"],
+  "statement": "Given a string `s` containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. Brackets must close in the correct order.\n\nInput format: a single line string s.\nOutput format: 'true' or 'false'.",
+  "timeLimitMs": 2000,
+  "memoryLimitKb": 262144,
+  "starterCode": {
+    "python": "import sys\n\ndef is_valid(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for c in s:\n        if c in '([{':\n            stack.append(c)\n        elif c in pairs:\n            if not stack or stack.pop() != pairs[c]:\n                return False\n    return len(stack) == 0\n\ns = sys.stdin.readline().rstrip('\\n')\nprint('true' if is_valid(s) else 'false')\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool isValid(const string& s) {\n    stack<char> st;\n    unordered_map<char,char> pairs = {{')','('},{']','['},{'}','{'}};\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else if (pairs.count(c)) {\n            if (st.empty() || st.top() != pairs[c]) return false;\n            st.pop();\n        }\n    }\n    return st.empty();\n}\n\nint main() {\n    string s;\n    getline(cin, s);\n    cout << (isValid(s) ? \"true\" : \"false\") << endl;\n    return 0;\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static boolean isValid(String s) {\n        Deque<Character> stack = new ArrayDeque<>();\n        Map<Character,Character> pairs = Map.of(')','(',']','[','}','{');\n        for (char c : s.toCharArray()) {\n            if (c == '(' || c == '[' || c == '{') stack.push(c);\n            else if (pairs.containsKey(c)) {\n                if (stack.isEmpty() || stack.pop() != pairs.get(c)) return false;\n            }\n        }\n        return stack.isEmpty();\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.hasNextLine() ? sc.nextLine() : \"\";\n        System.out.println(isValid(s) ? \"true\" : \"false\");\n    }\n}\n"
+  },
+  "testCases": [
+    { "input": "()\n", "expectedOutput": "true", "hidden": false },
+    { "input": "()[]{}\n", "expectedOutput": "true", "hidden": false },
+    { "input": "(]\n", "expectedOutput": "false", "hidden": true },
+    { "input": "([)]\n", "expectedOutput": "false", "hidden": true },
+    { "input": "{[]}\n", "expectedOutput": "true", "hidden": true }
+  ]
+}

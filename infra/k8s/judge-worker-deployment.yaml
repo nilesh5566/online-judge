@@ -1,0 +1,54 @@
+# infra/k8s/judge-worker-deployment.yaml
+# Scale judging capacity independently of the API by adjusting `replicas`.
+# Kafka's consumer-group rebalancing automatically spreads submissions
+# across all running pods.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: judge-worker
+  labels: { app: judge-worker }
+spec:
+  replicas: 4
+  selector:
+    matchLabels: { app: judge-worker }
+  template:
+    metadata:
+      labels: { app: judge-worker }
+    spec:
+      containers:
+        - name: judge-worker
+          image: your-registry/oj-judge-worker:latest
+          env:
+            - name: KAFKA_BROKERS
+              value: "kafka:9092"
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: { name: oj-secrets, key: database-url }
+          resources:
+            requests: { cpu: "250m", memory: "256Mi" }
+            limits: { cpu: "1", memory: "512Mi" }
+          volumeMounts:
+            - name: docker-sock
+              mountPath: /var/run/docker.sock
+      volumes:
+        - name: docker-sock
+          hostPath:
+            path: /var/run/docker.sock
+            type: Socket
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: judge-worker-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: judge-worker
+  minReplicas: 2
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }

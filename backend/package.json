@@ -1,0 +1,15 @@
+{
+  "name": "online-judge-backend",
+  "version": "1.0.0",
+  "description": "Simplified LeetCode-style online judge backend (demo mode: in-process worker; production mode: Kafka + Docker sandbox workers)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

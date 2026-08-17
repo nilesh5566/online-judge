@@ -1,0 +1,21 @@
+{
+  "id": "reverse-integer",
+  "title": "Reverse Integer",
+  "difficulty": "Medium",
+  "tags": ["Math"],
+  "statement": "Given a signed 32-bit integer `x`, return `x` with its digits reversed. If reversing causes the value to go outside the signed 32-bit range [-2^31, 2^31 - 1], return 0.\n\nInput format: a single integer x.\nOutput format: the reversed integer (or 0 on overflow).",
+  "timeLimitMs": 2000,
+  "memoryLimitKb": 262144,
+  "starterCode": {
+    "python": "import sys\n\ndef reverse(x):\n    sign = -1 if x < 0 else 1\n    x = abs(x)\n    rev = int(str(x)[::-1])\n    rev *= sign\n    if rev < -2**31 or rev > 2**31 - 1:\n        return 0\n    return rev\n\nx = int(sys.stdin.read().strip())\nprint(reverse(x))\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    long long x; cin >> x;\n    bool neg = x < 0;\n    long long ax = llabs(x);\n    long long rev = 0;\n    while (ax > 0) { rev = rev * 10 + ax % 10; ax /= 10; }\n    if (neg) rev = -rev;\n    if (rev < INT_MIN || rev > INT_MAX) rev = 0;\n    cout << rev << endl;\n    return 0;\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        long x = Long.parseLong(sc.nextLine().trim());\n        boolean neg = x < 0;\n        long ax = Math.abs(x);\n        long rev = 0;\n        while (ax > 0) { rev = rev * 10 + ax % 10; ax /= 10; }\n        if (neg) rev = -rev;\n        if (rev < Integer.MIN_VALUE || rev > Integer.MAX_VALUE) rev = 0;\n        System.out.println(rev);\n    }\n}\n"
+  },
+  "testCases": [
+    { "input": "123\n", "expectedOutput": "321", "hidden": false },
+    { "input": "-123\n", "expectedOutput": "-321", "hidden": false },
+    { "input": "120\n", "expectedOutput": "21", "hidden": true },
+    { "input": "1534236469\n", "expectedOutput": "0", "hidden": true },
+    { "input": "0\n", "expectedOutput": "0", "hidden": true }
+  ]
+}

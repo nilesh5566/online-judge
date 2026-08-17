@@ -1,0 +1,21 @@
+{
+  "id": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table"],
+  "statement": "Given an array of integers `nums` and an integer `target`, return the indices of the two numbers such that they add up to `target`. Assume exactly one solution exists; you may not use the same element twice. Return the indices in ascending order.\n\nInput format:\nLine 1: n (array length)\nLine 2: n space-separated integers\nLine 3: target\n\nOutput format:\nTwo space-separated indices (ascending).",
+  "timeLimitMs": 2000,
+  "memoryLimitKb": 262144,
+  "starterCode": {
+    "python": "import sys\n\ndef two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return sorted([seen[target - x], i])\n        seen[x] = i\n    return []\n\ndata = sys.stdin.read().split('\\n')\nn = int(data[0])\nnums = list(map(int, data[1].split()))\ntarget = int(data[2])\nres = two_sum(nums, target)\nprint(*res)\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> twoSum(vector<int>& nums, int target) {\n    unordered_map<int,int> seen;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        auto it = seen.find(target - nums[i]);\n        if (it != seen.end()) {\n            vector<int> res = {it->second, i};\n            sort(res.begin(), res.end());\n            return res;\n        }\n        seen[nums[i]] = i;\n    }\n    return {};\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> nums(n);\n    for (auto &x : nums) cin >> x;\n    int target; cin >> target;\n    auto res = twoSum(nums, target);\n    for (size_t i = 0; i < res.size(); i++) cout << res[i] << (i + 1 < res.size() ? \" \" : \"\\n\");\n    return 0;\n}\n",
+    "java": "import java.util.*;\n\npublic class Main {\n    static int[] twoSum(int[] nums, int target) {\n        Map<Integer,Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            if (seen.containsKey(target - nums[i])) {\n                int[] res = {seen.get(target - nums[i]), i};\n                Arrays.sort(res);\n                return res;\n            }\n            seen.put(nums[i], i);\n        }\n        return new int[]{};\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = Integer.parseInt(sc.nextLine().trim());\n        int[] nums = Arrays.stream(sc.nextLine().trim().split(\"\\\\s+\")).mapToInt(Integer::parseInt).toArray();\n        int target = Integer.parseInt(sc.nextLine().trim());\n        int[] res = twoSum(nums, target);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < res.length; i++) sb.append(res[i]).append(i + 1 < res.length ? \" \" : \"\");\n        System.out.println(sb.toString());\n    }\n}\n"
+  },
+  "testCases": [
+    { "input": "4\n2 7 11 15\n9\n", "expectedOutput": "0 1", "hidden": false },
+    { "input": "3\n3 2 4\n6\n", "expectedOutput": "1 2", "hidden": false },
+    { "input": "2\n3 3\n6\n", "expectedOutput": "0 1", "hidden": true },
+    { "input": "6\n1 5 3 8 -2 9\n7\n", "expectedOutput": "4 5", "hidden": true },
+    { "input": "5\n-1 -2 -3 -4 -5\n-8\n", "expectedOutput": "2 4", "hidden": true }
+  ]
+}
